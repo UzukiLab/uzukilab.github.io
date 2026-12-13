@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzuki Lab — 小さな畑のための、手軽な環境計測</title>
+<meta name="description" content="Uzuki Lab（Hirota Touma）の個人開発。市販の温湿度計とスマホだけで、小さな畑や家庭菜園の温度・湿度・積算温度を手軽に記録する仕組みを作っています。">
+<style>
+  :root { --fg:#1f2328; --mut:#59636e; --bg:#fbfaf7; --card:#ffffff; --line:#e3e0d8; --acc:#3f6f4f; --acc2:#e8f0ea; --tag:#7a5a2b; --tagbg:#f6eedf; }
+  @media (prefers-color-scheme: dark) { :root { --fg:#e6edf3; --mut:#9aa4ae; --bg:#11161b; --card:#171d23; --line:#2b333b; --acc:#7fbf8f; --acc2:#1d2a22; --tag:#e3c28c; --tagbg:#2b241a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:24px 18px 48px; }
+  header { padding:28px 0 8px; }
+  .lab { font-size:14px; letter-spacing:.08em; color:var(--acc); font-weight:600; }
+  h1 { font-size:26px; line-height:1.4; margin:6px 0 10px; }
+  .who { color:var(--mut); margin:0; }
+  h2 { font-size:19px; margin:36px 0 12px; padding-left:10px; border-left:4px solid var(--acc); }
+  p { margin:0 0 12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; }
+  .card h3 { font-size:17px; margin:0 0 6px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:999px; background:var(--tagbg); color:var(--tag); margin-left:6px; vertical-align:2px; font-weight:600; }
+  .card ul { margin:6px 0 0; padding-left:1.2em; }
+  .links a { display:inline-block; margin:8px 12px 0 0; }
+  a { color:var(--acc); }
+  .points { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin:12px 0; }
+  .point { background:var(--acc2); border-radius:10px; padding:10px 12px; font-size:15px; }
+  .point b { display:block; }
+  footer { margin-top:40px; color:var(--mut); font-size:13px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="lab">UZUKI LAB</div>
+    <h1>小さな畑や家庭菜園のための、<br>手軽な環境計測をつくっています</h1>
+    <p class="who">Uzuki Lab（Hirota Touma）｜個人開発</p>
+  </header>
+
+  <p>市販の温湿度計とスマートフォンだけで、畑の温度・湿度や積算温度を記録できる仕組みを作っています。電源も通信もない圃場でも、手間をかけずにデータを残せることを目指しています。</p>
+  <p>本業は工場 IoT のソフトウェア開発です。現場の困りごとを伺いながら、試作と改善を一緒に進められる農家の方との出会いを探しています。</p>
+
+  <div class="points">
+    <div class="point"><b>安く</b>市販の温湿度計（数千円）をそのまま使う</div>
+    <div class="point"><b>手軽に</b>スマホのブラウザだけ。アプリ・サーバー不要</div>
+    <div class="point"><b>畑でも</b>電源・Wi-Fi のない場所を想定</div>
+  </div>
+
+  <h2>取り組み</h2>
+
+  <div class="card">
+    <h3>畑の温湿度（Web ツール）<span class="tag">試作公開中</span></h3>
+    <p>SwitchBot 温湿度計の本体には、約1〜2か月分の温度・湿度の記録が残っています。これをスマホのブラウザから Bluetooth で直接読み出し、グラフと積算温度（期間と基準温度を指定）を表示します。</p>
+    <ul>
+      <li>読み出したデータはスマホの中だけに保存（サーバーに送りません）</li>
+      <li>2回目からは前回の続きだけを読み出し。CSV にも書き出せます</li>
+      <li>iPhone は無料の Bluefy ブラウザ、Android は Chrome で動作</li>
+    </ul>
+    <div class="links">
+      <a href="https://uzukilab.github.io/SwitchBot.Meter.Web/">ツールを開く</a>
+      <a href="https://github.com/UzukiLab/SwitchBot.Meter.Web">説明とソース</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>温湿度の中継・記録装置（ESP32）<span class="tag">準備中</span></h3>
+    <p>小型マイコン（ESP32）で温湿度計の電波を受け、10分ごとにまとめて本体に記録し、Wi-Fi や USB でパソコンに取り込みます。家庭菜園での長期記録に使っています。</p>
+  </div>
+
+  <div class="card">
+    <h3>グラフで見える化（ORiN3・Grafana）<span class="tag">公開中</span></h3>
+    <p>産業用ミドルウェア ORiN3 向けに、SwitchBot 温湿度計の値（温度・湿度に加え、露点・飽差・絶対湿度などの計算値）を扱うソフトを公開しています。集めた値は Grafana でグラフ表示できます。</p>
+    <div class="links">
+      <a href="https://www.nuget.org/packages/UzukiLab.ORiN3.Provider.SwitchBot.Meter">温湿度計プロバイダー（NuGet）</a>
+      <a href="https://github.com/UzukiLab/ORiN3.Provider.SwitchBot.Meter">ソース</a>
+      <a href="https://github.com/UzukiLab/ORiN3.Exporter">中継アプリ</a>
+    </div>
+  </div>
+
+  <h2>これからやりたいこと</h2>
+  <ul>
+    <li>畑に置くための、小さな百葉箱型カバー（3D プリンターで製作）</li>
+    <li>照度・土壌水分などのセンサーの追加</li>
+    <li>実際の畑での長期運用と、使い勝手の改善</li>
+  </ul>
+
+  <h2>連絡</h2>
+  <p>ご連絡は、スマート農業イノベーション推進会議（IPCSA）のマッチング、または <a href="https://github.com/UzukiLab">GitHub（UzukiLab）</a> からお願いします。</p>
+
+  <footer>
+    <p>© 2026 Hirota Touma（Uzuki Lab）</p>
+    <p>掲載しているソフトはすべて個人によるサードパーティ製で、SwitchBot 社、ORiN 協議会、デンソーウェーブの公式製品ではありません。SwitchBot、ORiN は各社の商標または登録商標です。</p>
+  </footer>
+</main>
+</body>
+</html>
